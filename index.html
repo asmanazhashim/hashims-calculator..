@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>hashims calculator</title>
+    <style>
+        body{
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+
+
+#calculator{
+    font-family: Arial, sans-serif;
+    background-color: hsl(0, 0%, 15%);
+    border-radius: 15px;
+    max-width: 500px;
+    overflow: hidden;
+
+}
+
+#Display {
+    width: 100%;
+    padding: 20px;
+    font-size: 5rem;
+    text-align: left;
+    border:none ;
+    background-color: hsl(0, 0%, 20%);
+    color: white;
+}
+
+
+
+
+#keys {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    padding: 25px;
+}
+
+
+
+button {
+    width: 100px;
+    height: 100px;
+    border-radius: 50px;
+    border : none ;
+    cursor : pointer;
+    background-color: dimgray;
+    color: white;
+    font-size: 3rem;
+    font-weight: bold;
+
+}
+button:hover{
+   background-color: hsl(0, 0%, 45%);
+}
+button:active{
+    background-color: hsl(0, 0%, 50%);
+}
+
+.op-btn{
+    background-color: darkorange;
+}
+.op-btn:hover{
+    background-color: orange;
+}
+
+.op-btn:active{
+    background-color: hsl(35, 100%, 65%);}
+
+    </style>
+</head>
+<body>
+     <div id = 'calculator'>
+         <input id = 'Display' readonly>
+         <div id = 'keys'>
+             <button onclick=" appendToDisplay('+')" class="op-btn">+</button>
+             <button onclick=" appendToDisplay('7')">7</button>
+             <button onclick=" appendToDisplay('8')">8</button>
+             <button onclick=" appendToDisplay('9')">9</button>
+             <button onclick=" appendToDisplay('-')" class="op-btn">-</button>
+             <button onclick=" appendToDisplay('4')">4</button>
+             <button onclick=" appendToDisplay('5')">5</button>
+             <button onclick=" appendToDisplay('6')">6</button>
+             <button onclick=" appendToDisplay('*')" class="op-btn">*</button>
+             <button onclick=" appendToDisplay('1')">1</button>
+             <button onclick=" appendToDisplay('2')">2</button>
+             <button onclick=" appendToDisplay('3')">3</button>
+             <button onclick=" appendToDisplay('/')" class="op-btn">/</button>
+             <button onclick=" appendToDisplay('.')">.</button>
+             <button onclick=" appendToDisplay('0')">0</button>
+             <button onclick="calculate()">=</button>
+             <button onclick="clearDisplay()" class="op-btn">C</button>
+         </div>
+     </div>
+     <script>
+         const Display = document.getElementById('Display')
+
+        function appendToDisplay(input){
+        Display.value += input;
+        }
+        function clearDisplay(){
+         Display.value ='';
+        }
+
+
+        function calculate(){
+         try {
+        Display.value = eval(Display.value)
+        }
+         catch (error){
+        Display.value = 'Error'
+        }
+        }
+     </script>
+</body>
+</html>
